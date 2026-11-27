@@ -9,6 +9,7 @@ in rec {
     inherit (python314Packages) python-miio;
   };
   koinsight = pkgs.callPackage ./koinsight {};
+  noctalia-community-plugins = pkgs.callPackage ./noctalia-community-plugins {};
   fio-bench = pkgs.callPackage ./fio-bench {
     inherit (pkgs) writeShellApplication fio jq;
   };
