@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  my,
   ...
 }: let
   inherit (config.my.colorscheme) palette;
@@ -680,6 +681,12 @@ in {
               name = "official";
               kind = "git";
               location = "https://github.com/noctalia-dev/official-plugins";
+              enabled = true;
+            }
+            {
+              name = "community";
+              kind = "path";
+              location = "${my.pkgs.noctalia-community-plugins}/share/noctalia/plugins/community-plugins";
               enabled = true;
             }
           ];
