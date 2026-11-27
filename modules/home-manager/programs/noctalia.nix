@@ -171,6 +171,7 @@ in {
             "privacy"
             "media"
             "audio_visualizer"
+            "hy4ri/herdr:bar"
             "tray"
             "volume"
             "brightness"
@@ -675,6 +676,7 @@ in {
           enabled = [
             "noctalia/screen_recorder"
             "noctalia/translator"
+            "hy4ri/herdr"
           ];
           source = [
             {
@@ -690,6 +692,12 @@ in {
               enabled = true;
             }
           ];
+        };
+
+        plugin_settings = {
+          "hy4ri/herdr" = {
+            show_other_machines = true;
+          };
         };
       };
 
