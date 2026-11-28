@@ -336,6 +336,9 @@ in {
       whiteboardEnvironmentFiles = [config.sops.secrets.nextcloud_whiteboard_env_file.path];
       email.enable = true;
     };
+    protonmail-bridge = {
+      enable = true;
+    };
     collabora = {
       enable = true;
       reverseProxy.domain = "collabora.${intraDomain}";
