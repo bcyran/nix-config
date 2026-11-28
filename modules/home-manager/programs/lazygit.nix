@@ -12,6 +12,13 @@ in {
     programs.lazygit = {
       enable = true;
       settings = {
+        git = {
+          diffRenderers = [
+            {
+              command = "delta --{{colorScheme}} --paging=never";
+            }
+          ];
+        };
         gui = {
           colorScheme = "dark";
           theme = {
