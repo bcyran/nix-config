@@ -74,6 +74,7 @@ in {
 
         extraComponents = [
           "default_config"
+          "mcp_server"
           "met"
           "google_translate"
           "mobile_app"
