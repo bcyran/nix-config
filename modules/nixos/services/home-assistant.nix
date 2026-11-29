@@ -74,6 +74,9 @@ in {
 
         extraComponents = [
           "default_config"
+          "cast"
+          "spotify"
+          "jellyfin"
           "mcp_server"
           "met"
           "google_translate"
