@@ -462,6 +462,14 @@ in {
             };
           }
           {
+            Profilarr = {
+              description = "Quality profile and custom format manager for the Servarr ecosystem.";
+              icon = "profilarr";
+              href = makeServiceDomainUrl "profilarr";
+              siteMonitor = makeServiceLoopbackUrl "profilarr";
+            };
+          }
+          {
             Cleanuparr = {
               description = "Download manager for the Servarr ecosystem";
               icon = "cleanuparr";
