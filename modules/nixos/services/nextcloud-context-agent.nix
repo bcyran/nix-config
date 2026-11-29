@@ -10,7 +10,7 @@
 
   appId = "context_agent";
   # renovate: datasource=docker packageName=ghcr.io/nextcloud/context_agent
-  imageVersion = "2.11.0";
+  imageVersion = "2.12.0";
   daemonName = "manual_install";
   nextcloudUrl = "https://${nextcloudCfg.domain}";
   dataDir = "/var/lib/nextcloud-context-agent";
