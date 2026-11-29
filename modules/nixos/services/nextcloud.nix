@@ -73,6 +73,7 @@ in {
 
         extraApps = with config.services.nextcloud.package.packages.apps; {
           inherit
+            mail
             bookmarks
             calendar
             contacts
@@ -102,6 +103,10 @@ in {
           {
             default_phone_region = "PL";
             overwriteprotocol = "https";
+            # Nextcloud Mail connects to the local Proton Mail Bridge on loopback.
+            allow_local_remote_servers = true;
+            # The bridge serves STARTTLS with a self-signed certificate.
+            "app.mail.verify-tls-peer" = false;
           }
           // lib.optionalAttrs cfg.email.enable {
             mail_smtpmode = "smtp";
