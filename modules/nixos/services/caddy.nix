@@ -16,7 +16,7 @@
       "github.com/caddy-dns/ovh@v1.0.0"
       "github.com/greenpau/caddy-git@v1.0.9"
     ];
-    hash = "sha256-3br2EDbnwBTqYBpVJ6fae097BNTe0+wo3mtL6Kq8Ivc=";
+    hash = "sha256-L/PS1UisN/mTR6imV1AsVLHcrq4ooEo39OdmLNUlCMQ=";
   };
 
   nixBin = lib.getExe pkgs.nix;
