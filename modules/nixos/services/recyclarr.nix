@@ -31,17 +31,17 @@ in {
               # 4k
               {
                 trash_id = "dfa5eaae7894077ad6449169b6eb03e0"; # WEB-2160p (Alternative)
-                name = "WEB-2160p";
+                name = "WEB-2160p (Alternative)";
               }
               # 1080p
               {
                 trash_id = "9d142234e45d6143785ac55f5a9e8dc9"; # WEB-1080p (Alternative)
-                name = "WEB-1080p";
+                name = "WEB-1080p (Alternative)";
               }
               # Anime
               {
                 trash_id = "20e0fc959f1f1704bed501f23bdae76f"; # [Anime] Remux-1080p
-                name = "Remux-1080p - Anime";
+                name = "[Anime] Remux-1080p";
               }
             ];
             custom_formats = [
@@ -50,7 +50,7 @@ in {
                 trash_ids = ["47435ece6b99a0b477caf360e79ba0bb"]; # x265 (HD)
                 assign_scores_to = [
                   {
-                    name = "WEB-1080p";
+                    name = "WEB-1080p (Alternative)";
                     score = 0;
                   }
                 ];
@@ -85,7 +85,7 @@ in {
               # Anime
               {
                 trash_id = "722b624f9af1e492284c4bc842153a38"; # [Anime] Remux-1080p
-                name = "Remux-1080p - Anime";
+                name = "[Anime] Remux-1080p";
               }
             ];
             custom_formats = [
