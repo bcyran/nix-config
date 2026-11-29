@@ -131,10 +131,10 @@ in {
       enable = true;
       reverseProxy.domain = "jellyseerr.${intraDomain}";
     };
-    recyclarr = {
+    profilarr = {
       enable = true;
-      sonarrApiKeyFile = config.sops.secrets.sonarr_api_key.path;
-      radarrApiKeyFile = config.sops.secrets.radarr_api_key.path;
+      reverseProxy.domain = "profilarr.${intraDomain}";
+      parser.enable = true;
     };
     cleanuparr = {
       enable = true;
