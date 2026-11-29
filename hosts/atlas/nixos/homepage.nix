@@ -220,28 +220,9 @@ in {
               href = makeServiceDomainUrl "syncthing";
               siteMonitor = makeLoopbackUrl servicesCfg.syncthing.guiPort;
               widget = {
-                type = "customapi";
-                url = "${siteMonitor}/rest/db/completion";
-                headers = {
-                  "X-API-Key" = "{{HOMEPAGE_VAR_SYNCTHING_API_KEY}}";
-                };
-                mappings = [
-                  {
-                    field = "completion";
-                    label = "Sync progress";
-                    format = "percent";
-                  }
-                  {
-                    field = "needBytes";
-                    label = "Unsynced data";
-                    format = "bytes";
-                  }
-                  {
-                    field = "globalBytes";
-                    label = "Total data";
-                    format = "bytes";
-                  }
-                ];
+                type = "syncthing";
+                url = siteMonitor;
+                key = "{{HOMEPAGE_VAR_SYNCTHING_API_KEY}}";
               };
             };
           }
