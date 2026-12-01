@@ -101,11 +101,9 @@ in {
       vpnNamespace = vpnNs;
       mediaDir = "${media}/music/lidarr";
     };
-    spotdl = {
+    downtify = {
       enable = true;
-      sync.enable = true;
-      web.enable = false;
-      environmentFile = config.sops.secrets.spotdl_env_file.path;
+      reverseProxy.domain = "downtify.${intraDomain}";
       group = mediaGroup;
       mediaDir = "${media}/music/youtube";
     };
