@@ -36,7 +36,12 @@
         autoSubUidGidRange = true;
         linger = true;
       };
-      groups.${group}.gid = uid;
+      # A dedicated group shares the uid; a shared group (e.g. "media") keeps
+      # its existing gid instead of being reassigned to the container's uid.
+      groups.${group} =
+        if group == user
+        then {gid = uid;}
+        else {};
     };
 
     systemd.tmpfiles.rules = [
