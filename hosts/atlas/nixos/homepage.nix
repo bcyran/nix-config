@@ -462,6 +462,14 @@ in {
             };
           }
           {
+            Downtify = {
+              description = "Music downloader.";
+              icon = "downtify";
+              href = makeServiceDomainUrl "downtify";
+              siteMonitor = makeServiceLoopbackUrl "downtify";
+            };
+          }
+          {
             Profilarr = {
               description = "Quality profile and custom format manager for the Servarr ecosystem.";
               icon = "profilarr";
