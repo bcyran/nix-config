@@ -266,14 +266,6 @@ in {
             };
           }
           {
-            KoInsight = {
-              description = "KoReader reading stats dashboard.";
-              icon = "bookstack";
-              href = makeServiceDomainUrl "koinsight";
-              siteMonitor = makeServiceLoopbackUrl "koinsight";
-            };
-          }
-          {
             Kiwix = {
               description = "Offline ZIM archives reader.";
               icon = "kiwix";
@@ -433,17 +425,16 @@ in {
             };
           }
           {
-            Calibre = rec {
+            BookOrbit = rec {
               description = "E-books management.";
-              icon = "calibre";
-              href = makeServiceDomainUrl "calibre-web";
-              siteMonitor = makeServiceLoopbackUrl "calibre-web";
+              icon = "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/bookorbit.png";
+              href = makeServiceDomainUrl "bookorbit";
+              siteMonitor = makeServiceLoopbackUrl "bookorbit";
               widget = {
-                type = "calibreweb";
+                type = "bookorbit";
                 url = siteMonitor;
-                username = "{{HOMEPAGE_VAR_CALIBREWEB_USERNAME}}";
-                password = "{{HOMEPAGE_VAR_CALIBREWEB_PASSWORD}}";
-                fields = ["books" "authors"];
+                key = "{{HOMEPAGE_VAR_BOOKORBIT_API_KEY}}";
+                fields = ["books" "authors" "reading" "finished"];
               };
             };
           }

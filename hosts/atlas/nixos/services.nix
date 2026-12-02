@@ -353,10 +353,6 @@ in {
       reverseProxy.domain = "paperless.${intraDomain}";
       passwordFile = config.sops.secrets.paperless_password_file.path;
     };
-    koinsight = {
-      enable = true;
-      reverseProxy.domain = "koinsight.${intraDomain}";
-    };
     edo-calculator = {
       enable = true;
       reverseProxy.domain = "edocalculator.${intraDomain}";

@@ -22,6 +22,13 @@ in {
     radarr_api_key = {
       restartUnits = ["recyclarr.service"];
     };
+    bookorbit_env_file = {
+      owner = "bookorbit";
+      restartUnits = [
+        "bookorbit.service"
+        "bookorbit-migrate.service"
+      ];
+    };
     jellystat_env_file = {
       restartUnits = ["jellystat.service"];
     };
@@ -143,11 +150,10 @@ in {
       environmentFiles = [config.sops.secrets.jellystat_env_file.path];
       reverseProxy.domain = "jellystat.${intraDomain}";
     };
-    calibre-web = {
+    bookorbit = {
       enable = true;
-      group = mediaGroup;
-      reverseProxy.domain = "calibre.${intraDomain}";
-      calibreLibrary = "${media}/ebooks/calibre";
+      environmentFile = config.sops.secrets.bookorbit_env_file.path;
+      reverseProxy.domain = "bookorbit.${intraDomain}";
     };
     audiobookshelf = {
       enable = true;
