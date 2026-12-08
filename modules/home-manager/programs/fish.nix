@@ -21,7 +21,7 @@ in {
           k = "kubectl";
           ls = "eza --icons=auto";
           la = "ls --all";
-          ll = "ls --all --long --classify";
+          ll = "ls --all --long --classify=always";
           tree = "eza --tree";
           vim = "nvim";
         };
