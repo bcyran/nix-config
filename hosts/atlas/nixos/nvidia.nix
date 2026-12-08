@@ -17,7 +17,7 @@
 
   environment.systemPackages = [
     config.hardware.nvidia.package.bin # nvidia-smi
-    pkgs.nvtopPackages.nvidia
+    pkgs.nvtop
   ];
 
   nixpkgs.config.cudaSupport = true;
