@@ -7,7 +7,7 @@
   cfg = config.my.services.downtify;
 
   # renovate: datasource=docker packageName=ghcr.io/henriquesebastiao/downtify
-  imageVersion = "3.14.0";
+  imageVersion = "3.15.0";
   dataDir = "/var/lib/downtify";
   uid = 2012;
 in {

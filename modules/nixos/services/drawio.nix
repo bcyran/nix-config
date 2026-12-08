@@ -7,7 +7,7 @@
   cfg = config.my.services.drawio;
 
   # renovate: datasource=docker packageName=docker.io/jgraph/drawio
-  imageVersion = "32.7.7";
+  imageVersion = "32.8.2";
   dataDir = "/var/lib/drawio";
   uid = 2002;
 in {
