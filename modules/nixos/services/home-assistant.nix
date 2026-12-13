@@ -95,6 +95,7 @@ in {
 
         customComponents = [
           my.pkgs.xiaomi_miio_fan
+          my.pkgs.scene_sequencer
         ];
 
         customLovelaceModules = with pkgs.home-assistant-custom-lovelace-modules; [

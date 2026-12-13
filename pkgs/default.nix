@@ -21,4 +21,5 @@ in rec {
     inherit (python314Packages) httpx uvicorn;
     mcp = python314Packages.mcp_1;
   };
+  scene_sequencer = pkgs.callPackage ./scene_sequencer {};
 }
