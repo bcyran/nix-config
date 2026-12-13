@@ -133,6 +133,10 @@ in {
       reverseProxy.domain = "profilarr.${intraDomain}";
       parser.enable = true;
     };
+    maintainerr = {
+      enable = true;
+      reverseProxy.domain = "maintainerr.${intraDomain}";
+    };
     cleanuparr = {
       enable = true;
       reverseProxy.domain = "cleanuparr.${intraDomain}";
