@@ -1,11 +1,11 @@
 --- a/src/graph.js
 +++ b/src/graph.js
-@@ -317,31 +317,42 @@
+@@ -529,31 +529,42 @@
          const factor = (arr[index - 1].value - this._min) / (arr[index - 1].value - stop.value);
          color = interpolateRGB(arr[index - 1].color, stop.color, factor);
        }
 -      let offset;
--      if (scale <= 0) {
+-      if (Number.isNaN(scale) || scale <= 0) {
 -        offset = 0;
 -      } else {
 -        // limit stopValue within max/min
@@ -27,7 +27,7 @@
        };
      });
  
-+    if (scale <= 0) {
++    if (Number.isNaN(scale) || scale <= 0) {
 +      return gradientStops.map(stop => ({ color: stop.color, offset: 0 }));
 +    }
 +
