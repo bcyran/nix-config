@@ -74,12 +74,10 @@ in {
     prowlarr = {
       enable = true;
       reverseProxy.domain = "prowlarr.${intraDomain}";
-      vpnNamespace = vpnNs;
     };
     flaresolverr = {
       enable = true;
       reverseProxy.domain = "flaresolverr.${intraDomain}";
-      vpnNamespace = vpnNs;
     };
     sonarr = {
       enable = true;
