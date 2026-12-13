@@ -16,12 +16,6 @@ in {
     transmission_credentials_file = {
       reloadUnits = ["transmission.service"];
     };
-    sonarr_api_key = {
-      restartUnits = ["recyclarr.service"];
-    };
-    radarr_api_key = {
-      restartUnits = ["recyclarr.service"];
-    };
     bookorbit_env_file = {
       owner = "bookorbit";
       restartUnits = [
