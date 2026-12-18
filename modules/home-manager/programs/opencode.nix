@@ -13,33 +13,34 @@
     lockFile = "${my}/agent-skills/sources.lock.json";
   };
 
-  providers = lib.mapAttrs (_: provider:
-    {
-      inherit (provider) name;
-      package = "@opencode/ai/providers/openai-compatible";
-      settings = {
-        baseURL = provider.baseUrl;
-      };
-      compatibility.maxTokensField = "max_tokens";
-      models =
-        lib.mapAttrs (_: model: {
-          inherit (model) name;
-          limit = {
-            context = model.contextSize;
-            output = lib.max 4096 (model.contextSize / 5);
-          };
-          capabilities = {
-            tools = true;
-            input = ["text"];
-            output = ["text"];
-          };
-        })
-        provider.models;
-    }
-    // lib.optionalAttrs (provider.apiKeyEnvVar != null) {
-      env = [provider.apiKeyEnvVar];
-    })
-  cfg.customProviders;
+  providers =
+    lib.mapAttrs (_: provider:
+      {
+        inherit (provider) name;
+        package = "@opencode/ai/providers/openai-compatible";
+        settings = {
+          baseURL = provider.baseUrl;
+        };
+        compatibility.maxTokensField = "max_tokens";
+        models =
+          lib.mapAttrs (_: model: {
+            inherit (model) name;
+            limit = {
+              context = model.contextSize;
+              output = lib.max 4096 (model.contextSize / 5);
+            };
+            capabilities = {
+              tools = true;
+              input = ["text"];
+              output = ["text"];
+            };
+          })
+          provider.models;
+      }
+      // lib.optionalAttrs (provider.apiKeyEnvVar != null) {
+        env = [provider.apiKeyEnvVar];
+      })
+    cfg.customProviders;
 in {
   options.my.programs.opencode = {
     enable = lib.mkEnableOption "opencode";
