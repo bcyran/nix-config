@@ -64,7 +64,7 @@ in {
               widget = {
                 type = "glances";
                 url = makeServiceLoopbackUrl "glances";
-                version = "4";
+                version = "5";
                 metric = metricName;
                 refreshInterval = 3000;
                 inherit chart;
