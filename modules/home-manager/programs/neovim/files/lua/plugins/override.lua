@@ -15,6 +15,11 @@ return {
     "neovim/nvim-lspconfig",
     opts = {
       inlay_hints = { enabled = false },
+      diagnostics = {
+        virtual_text = {
+          severity = { min = vim.diagnostic.severity.WARN },
+        },
+      },
     },
   },
 }
