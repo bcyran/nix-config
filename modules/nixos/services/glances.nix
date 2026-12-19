@@ -27,6 +27,13 @@ in {
     port = my.lib.options.mkPortOption serviceName 61208;
     openFirewall = my.lib.options.mkOpenFirewallOption serviceName;
     reverseProxy = my.lib.options.mkReverseProxyOptions serviceName;
+    environmentFile = lib.mkOption {
+      type = lib.types.path;
+      description = ''
+        Path to an environment file containing
+        `GLANCES_OUTPUTS__PASSWORD=<pbkdf2 hash>` from `glances --set-password`.
+      '';
+    };
     mcp = {
       enable = lib.mkEnableOption "Glances MCP server";
     };
@@ -44,6 +51,8 @@ in {
       );
       extraArgs = ["-B=${cfg.address}" "--webserver" "--config" "${glancesConfig}"];
     };
+
+    systemd.services.glances.serviceConfig.EnvironmentFile = cfg.environmentFile;
 
     my.services.caddy.reverseProxyHosts = my.lib.caddy.mkReverseProxy cfg;
   };

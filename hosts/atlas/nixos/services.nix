@@ -95,6 +95,9 @@ in {
       owner = "postfix";
       restartUnits = ["postfix.service"];
     };
+    glances_auth_env_file = {
+      restartUnits = ["glances.service"];
+    };
   };
 
   # Ensure common groups exist, so that services can use them without depending on each other.
@@ -258,6 +261,7 @@ in {
     };
     glances = {
       enable = true;
+      environmentFile = config.sops.secrets.glances_auth_env_file.path;
       reverseProxy.domain = "glances.${intraDomain}";
     };
     postgresql.enable = true;

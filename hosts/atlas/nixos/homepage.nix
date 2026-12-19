@@ -64,6 +64,8 @@ in {
               widget = {
                 type = "glances";
                 url = makeServiceLoopbackUrl "glances";
+                username = "{{HOMEPAGE_VAR_GLANCES_USERNAME}}";
+                password = "{{HOMEPAGE_VAR_GLANCES_PASSWORD}}";
                 version = "5";
                 metric = metricName;
                 refreshInterval = 3000;
