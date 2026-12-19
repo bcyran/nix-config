@@ -81,8 +81,8 @@ in {
             ];
         };
         flint = {
-          name = "Flint";
-          hf = "unsloth/flint-GGUF:UD-Q3_K_XL";
+          name = "Flint 1.1";
+          hf = "unsloth/flint-v1.1-GGUF:UD-Q3_K_XL";
           contextSize = 131072;
           extraArgs = ["--temp 1.0" "--top-p 0.95" "--top-k 20" "--min-p 0"];
         };
