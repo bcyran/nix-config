@@ -679,6 +679,14 @@ in {
             };
           }
           {
+            CoolerControl = {
+              description = "Fan and cooling control.";
+              icon = "cooler-control";
+              href = makeServiceDomainUrl "coolercontrol";
+              siteMonitor = makeServiceLoopbackUrl "coolercontrol";
+            };
+          }
+          {
             Cockpit = {
               description = "Web-based server administration console.";
               icon = "cockpit";
