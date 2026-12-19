@@ -132,6 +132,8 @@ in {
               "* ~/.ssh/*" = "deny";
             };
           };
+          # Background compaction is too much for my self-hosted llama to handle.
+          compaction.background = false;
           mcp.servers = {
             codegraph = {
               type = "local";
