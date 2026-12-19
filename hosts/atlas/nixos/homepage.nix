@@ -455,11 +455,16 @@ in {
             };
           }
           {
-            Downtify = {
-              description = "Music downloader.";
-              icon = "downtify";
-              href = makeServiceDomainUrl "downtify";
-              siteMonitor = makeServiceLoopbackUrl "downtify";
+            Maintainerr = rec {
+              description = "Rules-based media library maintenance tool.";
+              icon = "maintainerr";
+              href = makeServiceDomainUrl "maintainerr";
+              siteMonitor = makeServiceLoopbackUrl "maintainerr";
+              widget = {
+                type = "maintainerr";
+                url = siteMonitor;
+                fields = ["itemsHandled" "episodesHandled" "moviesHandled" "reclaimable"];
+              };
             };
           }
           {
@@ -476,6 +481,14 @@ in {
               icon = "cleanuparr";
               href = makeServiceDomainUrl "cleanuparr";
               siteMonitor = makeServiceLoopbackUrl "cleanuparr";
+            };
+          }
+          {
+            Downtify = {
+              description = "Music downloader.";
+              icon = "downtify";
+              href = makeServiceDomainUrl "downtify";
+              siteMonitor = makeServiceLoopbackUrl "downtify";
             };
           }
           {
@@ -663,6 +676,14 @@ in {
                   }
                 ];
               };
+            };
+          }
+          {
+            Cockpit = {
+              description = "Web-based server administration console.";
+              icon = "cockpit";
+              href = makeServiceDomainUrl "cockpit";
+              siteMonitor = "${makeServiceLoopbackUrl "cockpit"}/ping";
             };
           }
           {
