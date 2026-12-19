@@ -160,6 +160,10 @@ in {
       enable = true;
       libraryPath = "${media}/kiwix";
       reverseProxy.domain = "kiwix.${intraDomain}";
+      updater = {
+        enable = true;
+        group = mediaGroup;
+      };
     };
   };
 }

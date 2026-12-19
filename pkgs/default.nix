@@ -22,4 +22,5 @@ in rec {
     mcp = python314Packages.mcp_1;
   };
   scene_sequencer = pkgs.callPackage ./scene_sequencer {};
+  kiwix-zim-updater = pkgs.callPackage ./kiwix-zim-updater {};
 }
