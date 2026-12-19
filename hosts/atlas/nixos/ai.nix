@@ -53,13 +53,35 @@ in {
               "--image-min-tokens 1024"
             ];
         };
-        qwen3-coder = {
-          name = "Qwen 3 Coder 30B";
-          hf = "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF:UD-Q4_K_XL";
-          contextSize = 131072;
+        qwen4-35b-a3b = {
+          name = "Qwen 4 35B A3B";
+          hf = "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL";
+          # One KV pool shared by all 4 server slots, not per conversation.
+          contextSize = 262144;
           extraArgs =
-            ["--temp 0.7" "--top-p 0.8" "--top-k 20" "--min-p 0" "--repeat-penalty 1.05"]
-            ++ kvCacheExtraCompact;
+            # Thinking-mode sampling per the Qwen4 model card.
+            ["--temp 1.0" "--top-p 0.95" "--top-k 20" "--min-p 0"]
+            ++ kvCacheCompact
+            ++ [
+              # The MTP head is built into the GGUF (no draft file); depth 2 is Unsloth's recommended default.
+              "--spec-type draft-mtp"
+              "--spec-draft-n-max 2"
+              # The draft context ignores --cache-type-*; q8_0 here saves ~300M.
+              "--spec-draft-type-k q8_0"
+              "--spec-draft-type-v q8_0"
+              # --fit refuses to run when -ot or --n-gpu-layers is set (logs "failed to fit
+              # params", then loads everything on the GPU -> OOM), so the placement is manual.
+              # Measured on the 4090 at 262k: 18 leaves ~300M free after a 113k prompt.
+              # The first 18 layers' experts live in RAM, hot ones cached in VRAM.
+              "--n-cpu-moe 18"
+              "--moe-cache-mib 1536"
+              # Keep the 11.5G engram table out of VRAM, read from SSD on demand.
+              "--load-mode mmap"
+              "--lazy-mode on"
+              "-ot per_layer_token_embd=CPU"
+              # No VRAM to spare for the vision tower, same tradeoff as qwen38.
+              "--no-mmproj-offload"
+            ];
         };
         north-mini-code1 = {
           name = "North Mini Code";
