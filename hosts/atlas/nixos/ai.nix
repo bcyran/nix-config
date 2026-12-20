@@ -7,6 +7,10 @@
   intraDomain = my.lib.const.domains.intra;
 in {
   sops.secrets = {
+    kiwix_mcp_env_file = {
+      owner = config.my.services.kiwix-mcp.user;
+      restartUnits = ["${config.virtualisation.oci-containers.backend}-kiwix-mcp.service"];
+    };
     llama_swap_env_file = {
       restartUnits = ["llama-swap.service"];
     };
@@ -92,6 +96,10 @@ in {
     open-webui = {
       enable = true;
       reverseProxy.domain = "openwebui.${intraDomain}";
+    };
+    kiwix-mcp = {
+      enable = true;
+      environmentFiles = [config.sops.secrets.kiwix_mcp_env_file.path];
     };
     comfyui = {
       enable = true;
