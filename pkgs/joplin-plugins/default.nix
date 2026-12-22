@@ -2,6 +2,7 @@
   fetchFromGitHub,
   stdenv,
 }: let
+  # renovate: datasource=git-refs depName=joplin-plugins packageName=https://github.com/joplin/plugins currentValue=master
   rev = "eea097f";
 in
   stdenv.mkDerivation {

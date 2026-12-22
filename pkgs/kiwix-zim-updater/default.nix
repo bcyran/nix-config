@@ -11,6 +11,7 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "kiwix-zim-updater";
+  # renovate: datasource=github-releases depName=kiwix-zim-updater packageName=jojo2357/kiwix-zim-updater extractVersion=^v(?<version>.*)$
   version = "3.5";
 
   src = fetchFromGitHub {

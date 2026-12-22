@@ -6,6 +6,7 @@
 }:
 buildNpmPackage rec {
   pname = "bentopdf";
+  # renovate: datasource=github-releases depName=bentopdf packageName=alam00000/bentopdf extractVersion=^v(?<version>.*)$
   version = "2.8.7";
 
   src = fetchFromGitHub {

@@ -16,6 +16,7 @@
 in
   beamPackages.mixRelease rec {
     pname = "pinchflat-ngx";
+    # renovate: datasource=github-releases depName=pinchflat-ngx packageName=TheBadFella/pinchflat-ngx
     version = "2026.10.19";
 
     src = fetchFromGitHub {

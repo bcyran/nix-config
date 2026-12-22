@@ -22,6 +22,7 @@
 in
   buildNpmPackage rec {
     pname = "livecodes";
+    # renovate: datasource=github-releases depName=livecodes packageName=live-codes/livecodes extractVersion=^v(?<version>.*)$
     version = "49";
 
     src = fetchFromGitHub {

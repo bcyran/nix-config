@@ -3,6 +3,7 @@
   fetchFromGitHub,
   stdenv,
 }: let
+  # renovate: datasource=git-refs depName=noctalia-community-plugins packageName=https://github.com/noctalia-dev/community-plugins currentValue=main
   rev = "e9d05419fda0bcc6a83a7f41a3b4b05f8d997e71";
 in
   stdenv.mkDerivation {

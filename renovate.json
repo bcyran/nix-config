@@ -22,14 +22,39 @@
       ],
       "datasourceTemplate": "docker",
       "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "Bump custom package versions in pkgs/, hashes fixed by nix-update via postUpgradeTasks",
+      "managerFilePatterns": [
+        "/^pkgs/.+\\.nix$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>[a-z-]+?) depName=(?<depName>\\S+?) packageName=(?<packageName>\\S+?)(?: extractVersion=(?<extractVersion>\\S+?))?(?: versioning=(?<versioning>[a-z0-9-]+?))?\\s*\\n\\s*version = \"(?<currentValue>[^\"\\n]+)\""
+      ]
+    },
+    {
+      "customType": "regex",
+      "description": "Track default-branch HEAD of commit-pinned packages in pkgs/, hashes fixed by nix-update via postUpgradeTasks",
+      "managerFilePatterns": [
+        "/^pkgs/.+\\.nix$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>[a-z-]+?) depName=(?<depName>\\S+?) packageName=(?<packageName>\\S+?) currentValue=(?<currentValue>\\S+?)\\s*\\n\\s*rev = \"(?<currentDigest>[^\"\\n]+)\""
+      ]
     }
   ],
   "timezone": "Europe/Warsaw",
   "commitMessagePrefix": "chore(flake):",
+  "prHourlyLimit": 4,
+  "prConcurrentLimit": 20,
+  "schedule": [
+    "* 4-6 * * *"
+  ],
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": [
-      "* 5 * * *"
+      "* 4-6 * * *"
     ],
     "commitMessageAction": "update",
     "commitMessageTopic": "the lockfile",
@@ -60,10 +85,7 @@
       "groupName": "container images",
       "groupSlug": "container-images",
       "commitMessageAction": "update",
-      "commitMessageTopic": "{{#if (lookup (distinct (lookupArray upgrades 'depName')) 1)}}container images{{else}}{{{packageName}}}{{/if}}",
-      "schedule": [
-        "* 5 * * 1"
-      ]
+      "commitMessageTopic": "{{#if (lookup (distinct (lookupArray upgrades 'depName')) 1)}}container images{{else}}{{{packageName}}}{{/if}}"
     },
     {
       "matchManagers": [
@@ -79,6 +101,40 @@
       "groupSlug": null,
       "commitMessageAction": "update",
       "commitMessageTopic": "{{{packageName}}}"
+    },
+    {
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "matchDatasources": [
+        "github-releases"
+      ],
+      "commitMessagePrefix": "chore(pkgs):",
+      "commitMessageAction": "update",
+      "postUpgradeTasks": {
+        "commands": [
+          "nix-update {{{depName}}} --flake --version=skip"
+        ]
+      }
+    },
+    {
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "matchDatasources": [
+        "git-refs"
+      ],
+      "dependencyDashboardApproval": true,
+      "commitMessagePrefix": "chore(pkgs):",
+      "commitMessageAction": "update",
+      "digest": {
+        "commitMessageTopic": "{{{depName}}} rev"
+      },
+      "postUpgradeTasks": {
+        "commands": [
+          "nix-update {{{depName}}} --flake --version=branch"
+        ]
+      }
     }
   ]
 }

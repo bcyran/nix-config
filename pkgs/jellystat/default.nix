@@ -7,6 +7,7 @@
 }:
 buildNpmPackage rec {
   pname = "jellystat";
+  # renovate: datasource=github-releases depName=jellystat packageName=CyferShepard/Jellystat
   version = "1.1.11";
 
   src = fetchFromGitHub {

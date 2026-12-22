@@ -5,6 +5,7 @@
 }:
 python3.pkgs.buildPythonApplication rec {
   pname = "wyoming-openai-gateway";
+  # renovate: datasource=github-releases depName=wyoming-openai-gateway packageName=Archmonger/Wyoming-OpenAI-Gateway extractVersion=^v(?<version>.*)$
   version = "0.2.1";
   pyproject = true;
 

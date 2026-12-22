@@ -7,6 +7,7 @@
 buildHomeAssistantComponent rec {
   owner = "syssi";
   domain = "xiaomi_miio_fan";
+  # renovate: datasource=github-releases depName=xiaomi_miio_fan packageName=syssi/xiaomi_fan versioning=pep440
   version = "2026.6.0.7";
 
   src = fetchFromGitHub {

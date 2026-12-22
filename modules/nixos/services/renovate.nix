@@ -44,12 +44,14 @@ in {
     services.renovate = {
       enable = true;
       inherit (cfg) schedule credentials;
-      runtimePackages = with pkgs; [nix];
+      runtimePackages = with pkgs; [nix nix-update];
       settings =
         {
           platform = "forgejo";
           inherit (cfg) endpoint;
           autodiscover = true;
+          # required for the nix-update postUpgradeTasks in renovate.json
+          allowedCommands = ["^nix-update "];
         }
         // cfg.settings;
     };

@@ -14,6 +14,7 @@ python314Packages.buildPythonApplication rec {
   src = fetchFromGitHub {
     owner = "Alexander-Zhukov";
     repo = "joplin-server-mcp";
+    # renovate: datasource=git-refs depName=joplin-server-mcp packageName=https://github.com/Alexander-Zhukov/joplin-server-mcp currentValue=main
     rev = "742e0e7cb4526f3256da29c217fb250481389609";
     hash = "sha256-XtO7M5xmixzsVjad6NAhUi6UetfUUsJ/LjZuJmRlWu4=";
   };

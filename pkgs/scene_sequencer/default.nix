@@ -6,6 +6,7 @@
 buildHomeAssistantComponent rec {
   owner = "0x3333";
   domain = "scene_sequencer";
+  # renovate: datasource=github-releases depName=scene_sequencer packageName=0x3333/scene_sequencer extractVersion=^v(?<version>.*)$
   version = "2.0.2";
 
   src = fetchFromGitHub {
