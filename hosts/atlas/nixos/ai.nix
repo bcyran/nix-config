@@ -77,7 +77,8 @@ in {
               "--n-cpu-moe 18"
               "--moe-cache-mib 1536"
               # Keep the 11.5G engram table out of VRAM, read from SSD on demand.
-              "--load-mode mmap"
+              # load-mode none avoids mmap overhead on CPU-side tensors.
+              "--load-mode none"
               "--lazy-mode on"
               "-ot per_layer_token_embd=CPU"
               # No VRAM to spare for the vision tower, same tradeoff as qwen38.
