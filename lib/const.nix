@@ -32,6 +32,7 @@ rec {
   };
   # Wireguard VPN
   wireguard = rec {
+    interface = "wg0";
     port = 51820;
     endpoint = "${domains.vps}:${toString port}";
     subnet = "10.100.200.0/24";

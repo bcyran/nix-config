@@ -19,7 +19,7 @@ in {
     ];
     profiles = let
       vpsProfileCommon = {
-        interfaceName = "wg0";
+        interfaceName = wireguard.interface;
         address = mkCidr peers.slimbook.ip 24;
         addressv6 = mkCidr peers.slimbook.ipv6 80;
         privateKey = "$WIREGUARD_PRIVATE_KEY";
