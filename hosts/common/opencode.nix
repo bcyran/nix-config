@@ -1,10 +1,12 @@
 {
   lib,
   my,
+  hostName,
   ...
 }: let
   atlasLlamaSwap = my.nixosConfigurations.atlas.config.my.services.llama-swap;
   atlasForgejoMcp = my.nixosConfigurations.atlas.config.my.services.forgejo-mcp;
+  opencodeServer = my.nixosConfigurations.${hostName}.config.my.services.opencode;
 in {
   my.programs.opencode.customProviders.atlas-llama = lib.mkIf atlasLlamaSwap.enable {
     name = "Atlas Llama";
@@ -34,4 +36,7 @@ in {
         Authorization = "Bearer {env:FORGEJO_MCP_TOKEN}";
       };
     };
+
+  # When this host runs the OpenCode server, have `oc` connect to it locally.
+  my.programs.opencode.server.url = lib.mkIf opencodeServer.enable "http://127.0.0.1:${toString opencodeServer.port}";
 }
