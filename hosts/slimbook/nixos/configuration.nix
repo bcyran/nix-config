@@ -37,6 +37,10 @@
       home_wifi_env_file.sopsFile = wifiSopsFile;
       mobile_wifi_env_file.sopsFile = wifiSopsFile;
       ntfy_sh_env_file = {};
+      opencode_env_file = {
+        owner = config.my.user.name;
+        restartUnits = ["opencode-server.service"];
+      };
     };
   };
 
@@ -71,6 +75,12 @@
     };
     services = {
       openssh.enable = true;
+      opencode = {
+        enable = true;
+        address = "0.0.0.0";
+        firewallInterface = my.lib.const.wireguard.interface;
+        environmentFile = config.sops.secrets.opencode_env_file.path;
+      };
       ntfy-systemd = {
         enable = true;
         serverUrl = "https://ntfy.${my.lib.const.domains.intra}";
