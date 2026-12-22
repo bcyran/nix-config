@@ -28,6 +28,11 @@ creation_rules:
       - age:
           - *secrets_admin
           - *atlas_root
+  - path_regex: ^secrets/atlas_bazyli\.yaml$
+    key_groups:
+      - age:
+          - *secrets_admin
+          - *atlas_bazyli
   - path_regex: ^secrets/vps\.yaml$
     key_groups:
       - age:
