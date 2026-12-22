@@ -7,6 +7,10 @@
   intraDomain = my.lib.const.domains.intra;
 in {
   sops.secrets = {
+    opencode_env_file = {
+      owner = config.my.user.name;
+      restartUnits = ["opencode-server.service"];
+    };
     kiwix_mcp_env_file = {
       owner = config.my.services.kiwix-mcp.user;
       restartUnits = ["${config.virtualisation.oci-containers.backend}-kiwix-mcp.service"];
@@ -92,6 +96,11 @@ in {
           extraArgs = ["--temp 1.0" "--top-p 0.95" "--top-k 20" "--min-p 0"];
         };
       };
+    };
+    opencode = {
+      enable = true;
+      reverseProxy.domain = "opencode.${intraDomain}";
+      environmentFile = config.sops.secrets.opencode_env_file.path;
     };
     wyoming-openai-gateway.enable = true;
     open-webui = {
