@@ -41,6 +41,19 @@
         env = [provider.apiKeyEnvVar];
       })
     cfg.customProviders;
+
+  ocScript =
+    pkgs.writeShellScriptBin "oc"
+    (lib.optionalString (cfg.server.url != null && cfg.server.passwordFile != null) ''
+        if [ -f "${cfg.server.passwordFile}" ]; then
+          set -a
+          . "${cfg.server.passwordFile}"
+          set +a
+        fi
+      ''
+      + ''
+        exec ${lib.getExe config.programs.opencode.package} ${lib.optionalString (cfg.server.url != null) ''--server "${cfg.server.url}"''} "$@"
+      '');
 in {
   options.my.programs.opencode = {
     enable = lib.mkEnableOption "opencode";
@@ -88,12 +101,39 @@ in {
         };
       }));
     };
+
+    server = {
+      url = lib.mkOption {
+        type = with lib.types; nullOr str;
+        default = null;
+        example = "http://127.0.0.1:49374";
+        description = ''
+          URL of the OpenCode server. `oc` is an alias for `opencode`;
+          when this is set, `oc` connects to the server instead, sharing
+          sessions with remote clients.
+        '';
+      };
+
+      passwordFile = lib.mkOption {
+        type = with lib.types; nullOr path;
+        default = null;
+        description = "Environment file with `OPENCODE_PASSWORD` sourced by `oc` when `server.url` is set.";
+      };
+    };
   };
 
   config = lib.mkIf cfg.enable {
+    assertions = [
+      {
+        assertion = cfg.server.url == null || cfg.server.passwordFile != null;
+        message = "my.programs.opencode.server.passwordFile is required when my.programs.opencode.server.url is set.";
+      }
+    ];
+
     home.packages = [
       pkgs.rtk
       pkgs.codegraph
+      ocScript
     ];
 
     programs.opencode = {
