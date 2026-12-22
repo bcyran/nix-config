@@ -7,16 +7,16 @@
 buildNpmPackage rec {
   pname = "bentopdf";
   # renovate: datasource=github-releases depName=bentopdf packageName=alam00000/bentopdf extractVersion=^v(?<version>.*)$
-  version = "2.8.7";
+  version = "2.8.12";
 
   src = fetchFromGitHub {
     owner = "alam00000";
     repo = "bentopdf";
     rev = "v${version}";
-    hash = "sha256-SduYMgRs5IOLNJx1tHCp/UpUhB8vDzRfLY0ZzTUQrQI=";
+    hash = "sha256-jHn0m7UByu1OUCJfAhD8oFPEviR/Cfl8ZX/uX1AwIs4=";
   };
 
-  npmDepsHash = "sha256-oITDLqjWN6pqlo57BM2NuU5WDDVmJLcNfmbgNYndLc8=";
+  npmDepsHash = "sha256-SRwC7RgeXW9vmuP+JBHFtIhgKUvt53abUlBRP69waqk=";
 
   env.HUSKY = "0";
   env.NODE_OPTIONS = "--max-old-space-size=3072";
