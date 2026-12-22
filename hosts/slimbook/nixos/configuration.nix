@@ -60,6 +60,9 @@
         enable = true;
         hashedPasswordFile = config.sops.secrets.bazyli_hashed_password.path;
         rootHashedPasswordFile = config.sops.secrets.root_hashed_password.path;
+        authorizedKeys = with my.lib.const.sshKeys; [
+          bazyliAtPixel
+        ];
       };
       lanzaboote = {
         enable = true;
