@@ -504,11 +504,11 @@ in {
       {
         "AI" = [
           {
-            "llama-swap" = {
-              description = "Local LLM models server.";
-              icon = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/llama-cpp.svg";
-              href = makeServiceDomainUrl "llama-swap";
-              siteMonitor = "${makeServiceLoopbackUrl "llama-swap"}/health";
+            OpenCode = {
+              description = "AI coding agent server.";
+              icon = "opencode";
+              href = makeServiceDomainUrl "opencode";
+              siteMonitor = makeServiceLoopbackUrl "opencode";
             };
           }
           {
@@ -517,6 +517,14 @@ in {
               icon = "open-webui";
               href = makeServiceDomainUrl "open-webui";
               siteMonitor = makeServiceLoopbackUrl "open-webui";
+            };
+          }
+          {
+            "llama-swap" = {
+              description = "Local LLM models server.";
+              icon = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/llama-cpp.svg";
+              href = makeServiceDomainUrl "llama-swap";
+              siteMonitor = "${makeServiceLoopbackUrl "llama-swap"}/health";
             };
           }
           {
