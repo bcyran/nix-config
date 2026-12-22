@@ -12,19 +12,29 @@
   apprise,
   yt-dlp,
 }: let
-  configuredTailwindVersion = "4.3.0";
+  # renovate: datasource=github-releases depName=pinchflat-ngx packageName=TheBadFella/pinchflat-ngx
+  version = "2026.12.1";
+
+  src = fetchFromGitHub {
+    owner = "TheBadFella";
+    repo = "pinchflat-ngx";
+    rev = version;
+    hash = "sha256-P4s6MMxANGFOwCMDuYpgBtE4I2dOeTtM98byrJp5MvA=";
+  };
+
+  # tailwind_elixir resolves _build/tailwind-<target>-<version> from the app's config
+  # and downloads it when missing, so the symlink must use the configured version.
+  tailwindVersion = let
+    strings = parts: builtins.filter builtins.isString parts;
+    config = builtins.readFile "${src}/config/config.exs";
+    afterTailwind = builtins.elemAt (strings (builtins.split "config :tailwind," config)) 1;
+    afterVersion = builtins.elemAt (strings (builtins.split "version: \"" afterTailwind)) 1;
+  in
+    builtins.elemAt (strings (builtins.split "\"" afterVersion)) 0;
 in
   beamPackages.mixRelease rec {
     pname = "pinchflat-ngx";
-    # renovate: datasource=github-releases depName=pinchflat-ngx packageName=TheBadFella/pinchflat-ngx
-    version = "2026.12.1";
-
-    src = fetchFromGitHub {
-      owner = "TheBadFella";
-      repo = "pinchflat-ngx";
-      rev = version;
-      hash = "sha256-P4s6MMxANGFOwCMDuYpgBtE4I2dOeTtM98byrJp5MvA=";
-    };
+    inherit version src;
 
     env = {
       EXQLITE_USE_SYSTEM = "1";
@@ -59,7 +69,7 @@ in
       patchShebangs ~/assets/node_modules
 
       for target in linux-x64 linux-arm64 macos-x64 macos-arm64; do
-        ln -s "${tailwindcss_4}/bin/tailwindcss" "_build/tailwind-$target-${configuredTailwindVersion}"
+        ln -s "${tailwindcss_4}/bin/tailwindcss" "_build/tailwind-$target-${tailwindVersion}"
       done
 
       for target in linux-x64 linux-arm64 darwin-x64 darwin-arm64; do

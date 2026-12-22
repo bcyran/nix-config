@@ -15,7 +15,12 @@ in rec {
   bentopdf = pkgs.callPackage ./bentopdf {};
   livecodes = pkgs.callPackage ./livecodes {};
   jellystat = pkgs.callPackage ./jellystat {};
-  pinchflat-ngx = pkgs.callPackage ./pinchflat-ngx {};
+  # 2026.12.1 puts regexes in module attributes, which needs Elixir >= 1.19; upstream builds with 1.20.5.
+  pinchflat-ngx = pkgs.callPackage ./pinchflat-ngx {
+    beamPackages = pkgs.beamPackages.overrideScope (final: prev: {
+      elixir = final.elixir_1_20;
+    });
+  };
   wyoming-openai-gateway = pkgs.callPackage ./wyoming-openai-gateway {};
   joplin-server-mcp = pkgs.callPackage ./joplin-server-mcp {
     inherit (python314Packages) httpx uvicorn;
