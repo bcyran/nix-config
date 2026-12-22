@@ -18,6 +18,7 @@ in {
       syncthing_key = {};
       syncthing_cert = {};
       syncthing_password = {};
+      opencode_client_env_file = {};
     };
   };
 
@@ -89,6 +90,7 @@ in {
           }
         ];
       };
+      opencode.server.passwordFile = config.sops.secrets.opencode_client_env_file.path;
     };
     hardware = {
       monitors = [
