@@ -17,13 +17,13 @@ in
   beamPackages.mixRelease rec {
     pname = "pinchflat-ngx";
     # renovate: datasource=github-releases depName=pinchflat-ngx packageName=TheBadFella/pinchflat-ngx
-    version = "2026.10.19";
+    version = "2026.12.1";
 
     src = fetchFromGitHub {
       owner = "TheBadFella";
       repo = "pinchflat-ngx";
       rev = version;
-      hash = "sha256-UERGizSpUjgABY5IucQ7eU7Iyoo7sZBnKeAbDfNWPV4=";
+      hash = "sha256-P4s6MMxANGFOwCMDuYpgBtE4I2dOeTtM98byrJp5MvA=";
     };
 
     env = {
@@ -35,13 +35,13 @@ in
     mixFodDeps = beamPackages.fetchMixDeps {
       pname = "mix-deps-${pname}";
       inherit src version;
-      hash = "sha256-d6QNGBakyoeOrMZFIUkedacOY4porClARdM5swVX2fc=";
+      hash = "sha256-ZeOuHPP2DA73WzbhAgqE803cAuM9y2NcSu7VGGRuEKw=";
     };
     removeCookie = false;
 
     yarnOfflineCache = fetchYarnDeps {
       yarnLock = "${src}/assets/yarn.lock";
-      sha256 = "sha256-m842N1+CcCw8mgyH+zZdIcyAr4tcCrKFwTJwmfHHOyw=";
+      sha256 = "sha256-BOXmeQxbcPG7FUT9kgakHEnazW6F/vXX6z/OMwnG1zs=";
     };
 
     nativeBuildInputs = [
