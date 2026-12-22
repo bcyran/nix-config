@@ -83,6 +83,7 @@
         {
           inherit inputs;
           my = my // {pkgs = my.packages.${system};};
+          hostName = host;
         }
         // specialArgs;
     };
