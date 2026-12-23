@@ -7,7 +7,7 @@
   cfg = config.my.services.cleanuparr;
 
   # renovate: datasource=docker packageName=ghcr.io/cleanuparr/cleanuparr
-  imageVersion = "2.11.3";
+  imageVersion = "2.11.5";
   dataDir = "/var/lib/cleanuparr";
   uid = 2005;
 in {

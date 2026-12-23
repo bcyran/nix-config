@@ -8,7 +8,7 @@
   postgresCfg = config.my.services.postgresql;
 
   # renovate: datasource=docker packageName=docker.io/joplin/server
-  imageVersion = "3.7.6";
+  imageVersion = "3.8.1";
   dbName = "joplin";
   dbUser = "joplin";
   postgresHostAlias = "postgres";
