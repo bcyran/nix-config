@@ -23,6 +23,24 @@
   wwwDir = "/srv/www";
   mkRepoPath = domain: "${wwwDir}/${domain}";
   mkRepoBuildPath = domain: "${mkRepoPath domain}/result";
+  mkRepoWwwPath = domain: "${mkRepoPath domain}/www";
+  # Publish a dereferenced copy of the build output as a real directory and atomically repoint `www` at it.
+  publishStaticGit = pkgs.writeShellApplication {
+    name = "publish-static-git";
+    runtimeInputs = [pkgs.coreutils];
+    text = ''
+      repo_dir=$1
+      new_dir="''${repo_dir}/www.$$"
+      rm -rf "$new_dir"
+      mkdir -p "$new_dir"
+      cp -rL "''${repo_dir}/result/." "$new_dir/"
+      old_target=$(readlink "''${repo_dir}/www" || true)
+      ln -sfnT "$(basename "$new_dir")" "''${repo_dir}/www"
+      if [ -n "$old_target" ] && [ "$old_target" != "$(basename "$new_dir")" ]; then
+        rm -rf "''${repo_dir:?}/''${old_target:?}"
+      fi
+    '';
+  };
   mkRepoConfig = domain: cfg: ''
     repo ${domain} {
       base_dir ${wwwDir}
@@ -35,6 +53,12 @@
         name Build
         command ${nixBin}
         args build ${mkRepoPath domain} -o ${mkRepoBuildPath domain}
+      }
+
+      post pull exec {
+        name Publish
+        command ${lib.getExe publishStaticGit}
+        args ${mkRepoPath domain}
       }
     }
   '';
@@ -51,7 +75,7 @@
       }
 
       route {
-        root ${mkRepoBuildPath domain}
+        root ${mkRepoWwwPath domain}
         ${cfg.extraRouteConfig}
         encode zstd gzip
         file_server
