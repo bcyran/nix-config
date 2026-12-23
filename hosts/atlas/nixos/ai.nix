@@ -61,16 +61,14 @@ in {
         qwen4-35b-a3b = {
           name = "Qwen 4 35B A3B";
           hf = "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL";
-          # One KV pool shared by all 4 server slots, not per conversation.
           contextSize = 262144;
           extraArgs =
-            # Thinking-mode sampling per the Qwen4 model card.
             ["--temp 1.0" "--top-p 0.95" "--top-k 20" "--min-p 0"]
             ++ kvCacheCompact
             ++ [
-              # The MTP head is built into the GGUF (no draft file); depth 2 is Unsloth's recommended default.
+              # The MTP head is built into the GGUF (no draft file).
               "--spec-type draft-mtp"
-              "--spec-draft-n-max 2"
+              "--spec-draft-n-max 3"
               # The draft context ignores --cache-type-*; q8_0 here saves ~300M.
               "--spec-draft-type-k q8_0"
               "--spec-draft-type-v q8_0"
@@ -86,6 +84,25 @@ in {
               "--lazy-mode on"
               "-ot per_layer_token_embd=CPU"
               # No VRAM to spare for the vision tower, same tradeoff as qwen38.
+              "--no-mmproj-offload"
+            ];
+        };
+        qwen4-35b-a3b-fast = {
+          name = "Qwen 4 35B A3B Fast";
+          hf = "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS";
+          contextSize = 163840;
+          extraArgs =
+            # Thinking-mode sampling per the Qwen4 model card.
+            ["--temp 1.0" "--top-p 0.95" "--top-k 20" "--min-p 0"]
+            ++ kvCacheExtraCompact
+            ++ [
+              "--spec-type draft-mtp"
+              "--spec-draft-n-max 3"
+              "--spec-draft-type-k q8_0"
+              "--spec-draft-type-v q8_0"
+              "--load-mode none"
+              "--lazy-mode on"
+              "-ot per_layer_token_embd=CPU"
               "--no-mmproj-offload"
             ];
         };
