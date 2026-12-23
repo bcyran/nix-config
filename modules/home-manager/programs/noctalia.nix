@@ -635,7 +635,6 @@ in {
           show_instance_count = true;
           launcher_position = "none";
           active_monitor_only = false;
-          monitors = [];
           pinned = [
             "firefox"
             "kitty"
