@@ -106,6 +106,20 @@ in {
               "--no-mmproj-offload"
             ];
         };
+        muse-glimmer-15-30b = {
+          name = "Muse Glimmer 1.5 30B";
+          hf = "unsloth/Muse-Glimmer-1.5-30B-GGUF:UD-Q4_K_XL";
+          contextSize = 524288;
+          extraArgs =
+            ["--temp 1.0" "--top-p 0.95" "--top-k 64"]
+            ++ kvCacheCompact
+            ++ [
+              "--spec-type draft-dflash2"
+              "--spec-draft-n-max 15"
+              # Text only: the muse-glimmer-1.5 projector type landed in llama.cpp b4db4eb, not released yet.
+              "--no-mmproj"
+            ];
+        };
         flint = {
           name = "Flint 1.1";
           hf = "unsloth/flint-v1.1-GGUF:UD-Q3_K_XL";
