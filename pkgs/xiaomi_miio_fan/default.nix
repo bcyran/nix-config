@@ -8,13 +8,13 @@ buildHomeAssistantComponent rec {
   owner = "syssi";
   domain = "xiaomi_miio_fan";
   # renovate: datasource=github-releases depName=xiaomi_miio_fan packageName=syssi/xiaomi_fan versioning=pep440
-  version = "2026.6.0.7";
+  version = "2026.8.0.0";
 
   src = fetchFromGitHub {
     owner = "syssi";
     repo = "xiaomi_fan";
     rev = version;
-    hash = "sha256-GkzqkFyHibL6ueZd5LKlkF4/lMCDnOEUrJ9wP+Ww/+4=";
+    hash = "sha256-ad70/bcLis+ZEGqAyQY0P7YX09A/pyQ/nlRdBGt2IOQ=";
   };
 
   postPatch = ''
