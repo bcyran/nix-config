@@ -50,8 +50,11 @@ in {
           platform = "forgejo";
           inherit (cfg) endpoint;
           autodiscover = true;
-          # required for the nix-update postUpgradeTasks in renovate.json
-          allowedCommands = ["^nix-update "];
+          # required for the postUpgradeTasks in renovate.json
+          allowedCommands = [
+            "^nix-update "
+            "^nix run \\.#update-caddy-hash$"
+          ];
         }
         // cfg.settings;
     };

@@ -135,6 +135,17 @@
           "nix-update {{{depName}}} --flake --version=branch"
         ]
       }
+    },
+    {
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "description": "Refresh the caddyWithPlugins FOD hash when the lockfile update changes caddy or xcaddy",
+      "postUpgradeTasks": {
+        "commands": [
+          "nix run .#update-caddy-hash"
+        ]
+      }
     }
   ]
 }

@@ -28,4 +28,6 @@ in rec {
   };
   scene_sequencer = pkgs.callPackage ./scene_sequencer {};
   kiwix-zim-updater = pkgs.callPackage ./kiwix-zim-updater {};
+  # Maintenance tool run by renovate's postUpgradeTasks; not a user-facing package.
+  update-caddy-hash = pkgs.callPackage ./update-caddy-hash {};
 }
