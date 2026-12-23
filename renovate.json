@@ -113,7 +113,7 @@
       "commitMessageAction": "update",
       "postUpgradeTasks": {
         "commands": [
-          "nix-update {{{depName}}} --flake --version=skip"
+          "nix-update {{{depName}}} --flake --version=skip --override-filename pkgs/{{{depName}}}/default.nix"
         ]
       }
     },
