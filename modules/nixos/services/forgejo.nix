@@ -23,6 +23,7 @@ in {
   config = lib.mkIf cfg.enable {
     services.forgejo = {
       enable = true;
+      package = pkgs.forgejo; # Latest version, not LTS.
 
       database = {
         type = "postgres";
